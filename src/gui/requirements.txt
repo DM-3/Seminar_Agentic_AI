@@ -1,0 +1,16 @@
+# Dependencies of the GraphTrace GUI (src/gui).
+# Installed automatically by start_gui.bat / start_gui.sh into src/venv.
+# Kept separate from src/requirements.txt so that the GUI does not need
+# the heavy document conversion stack (docling).
+
+# GUI
+streamlit>=1.46
+pyvis>=0.3.2
+networkx>=3.0
+
+# GraphTRACE (kg-llm-ir-local/proposed_approach/GraphTRACE.py)
+pandas
+openai
+sentence-transformers
+neo4j
+python-dotenv

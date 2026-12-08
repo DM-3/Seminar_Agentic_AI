@@ -84,7 +84,8 @@ def discover_strata_instance():
 def build_client(use_local=False, base_url=None, api_key=None, model=None):
     """Use the ACCloud (default) or build an OpenAI client for the local Strata server."""
     if not use_local:
-        client = OpenAI(api_key=os.getenv("ACCLOUD_API_KEY"), base_url = base_url)
+        # api_key argument (e.g. entered in the GUI) takes precedence over .env
+        client = OpenAI(api_key=api_key or os.getenv("ACCLOUD_API_KEY"), base_url = base_url)
         return client, model or os.getenv("LLM_MODEL", "qwen3.8-27b")
 
     base_url = base_url or os.getenv("STRATA_BASE_URL")
@@ -390,7 +391,12 @@ def format_path_for_scoring(path):
     return ". ".join(formatted_parts)
 
 
-def rank_paths_by_relevance(subquery, paths, cross_encoder, top_k=3):
+def rank_paths_by_relevance(subquery, paths, cross_encoder, top_k=3,
+                            return_scores=False):
+    """Rank paths for one subquery with the cross-encoder.
+
+    return_scores=True (used by the GUI) returns (score, path) pairs instead of
+    bare paths; the default keeps the original behaviour."""
     # Formatiere Pfade für das Scoring-Modell
     formatted_paths = [format_path_for_scoring(path) for path in paths]
 
@@ -407,10 +413,56 @@ def rank_paths_by_relevance(subquery, paths, cross_encoder, top_k=3):
     # Sortiere die Pfade nach ihrem Score
     ranked_paths = sorted(zip(scores, paths), key=lambda x: x[0], reverse=True)
 
+    if return_scores:
+        return [(float(score), path) for score, path in ranked_paths[:top_k]]
+
     # Extrahiere die top-k relevantesten Pfade
     top_paths = [path for _, path in ranked_paths[:top_k]]
 
     return top_paths
+
+
+# ---------------------------------------------------------------------------
+# Prompts (module level so that the GUI in src/gui uses exactly the same ones)
+# ---------------------------------------------------------------------------
+
+ENTITY_SYSTEM_PROMPT = """You are an AI that extracts entities relevant for a Knowledge Graph.
+    Identify only the main entities from the given user query.
+    Respond with a JSON object containing the extracted entities. Example:
+    {
+        "entities": ["inflation", "monetary policy", "Governing Council"]
+    }
+    Do not add explanations. Only return valid JSON."""
+
+SUBQUERY_SYSTEM_PROMPT = """You are an AI that generates subqueries from a given user query.
+    Break the input query into multiple relevant subqueries that each focus on a specific aspect.
+    The subqueries should be self-contained, informative, and avoid redundancy.
+    Return the subqueries as a JSON object. Example:
+    {
+        "subqueries": [
+            "What are the main factors influencing inflation?",
+            "How does monetary policy respond to inflation?",
+            "What is the relationship between the euro area and inflation?"
+        ]
+    }
+    Do not add explanations. Only return valid JSON."""
+
+ANSWER_SYSTEM_PROMPT = ("You are a helpful assistant specialized in answering questions "
+                        "based strictly on the given context. Do not use any external knowledge.")
+
+ANSWER_PROMPT_TEMPLATE = """
+            ### Query
+            {query}
+
+            ### Context
+            The following information has been retrieved to help answer the query. It may consist of triples, paths, or subgraphs extracted from a knowledge graph.
+
+            {context}
+
+            ### Instructions
+            Based solely on the context above, provide a concise and accurate answer to the query.
+            Do **not** use any external knowledge or make assumptions beyond what is explicitly stated in the context.
+    """
 
 
 # ---------------------------------------------------------------------------
@@ -439,42 +491,10 @@ def GraphTRACE(QA_df, output_name, client, model, driver, cross_encoder,
             with open(file_path_name, "w", newline="", encoding="utf-8") as f:
                 csv.writer(f).writerow(RESULT_COLUMNS)
 
-    system_prompt = """You are an AI that extracts entities relevant for a Knowledge Graph.
-    Identify only the main entities from the given user query.
-    Respond with a JSON object containing the extracted entities. Example:
-    {
-        "entities": ["inflation", "monetary policy", "Governing Council"]
-    }
-    Do not add explanations. Only return valid JSON."""
-
-    subquery_system_prompt = """You are an AI that generates subqueries from a given user query.
-    Break the input query into multiple relevant subqueries that each focus on a specific aspect.
-    The subqueries should be self-contained, informative, and avoid redundancy.
-    Return the subqueries as a JSON object. Example:
-    {
-        "subqueries": [
-            "What are the main factors influencing inflation?",
-            "How does monetary policy respond to inflation?",
-            "What is the relationship between the euro area and inflation?"
-        ]
-    }
-    Do not add explanations. Only return valid JSON."""
-
-    answer_system_prompt = ("You are a helpful assistant specialized in answering questions "
-                            "based strictly on the given context. Do not use any external knowledge.")
-    prompt_template = """
-            ### Query
-            {query}
-
-            ### Context
-            The following information has been retrieved to help answer the query. It may consist of triples, paths, or subgraphs extracted from a knowledge graph.
-
-            {context}
-
-            ### Instructions
-            Based solely on the context above, provide a concise and accurate answer to the query.
-            Do **not** use any external knowledge or make assumptions beyond what is explicitly stated in the context.
-    """
+    system_prompt = ENTITY_SYSTEM_PROMPT
+    subquery_system_prompt = SUBQUERY_SYSTEM_PROMPT
+    answer_system_prompt = ANSWER_SYSTEM_PROMPT
+    prompt_template = ANSWER_PROMPT_TEMPLATE
 
     t_start = time.time()
     written = 0
