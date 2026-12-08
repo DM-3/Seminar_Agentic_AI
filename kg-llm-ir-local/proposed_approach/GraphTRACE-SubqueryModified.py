@@ -595,7 +595,7 @@ if __name__ == "__main__":
         QA_df = pd.read_csv(f"./data/QA_{dataset}.csv")
         if args.limit:
             QA_df = QA_df.head(args.limit).reset_index(drop=True)
-        output_name = args.output_name or f"GraphTRACE_{dataset}"
+        output_name = args.output_name or f"GraphTRACE-SubqueryModified_{dataset}"
         if args.output_name and len(datasets) > 1:
             output_name = f"{args.output_name}_{dataset}"
         GraphTRACE(QA_df, output_name, client, model, driver, cross_encoder,
