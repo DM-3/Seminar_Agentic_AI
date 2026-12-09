@@ -1,8 +1,10 @@
 @echo off
 REM ---------------------------------------------------------------------------
 REM GraphTrace GUI starten (Windows). Doppelklick genuegt.
-REM  1. legt beim ersten Start die virtuelle Umgebung src\venv an
-REM  2. installiert fehlende Pakete aus src\gui\requirements.txt
+REM  1. legt beim ersten Start die gemeinsame Projekt-Umgebung src\venv an
+REM  2. installiert die Pakete aus src\requirements.txt - beim ersten Start und
+REM     immer dann, wenn sich requirements.txt seit der letzten Installation
+REM     geaendert hat (Kopie in src\venv\requirements.installed)
 REM  3. startet die GUI im Browser (http://localhost:8501)
 REM ---------------------------------------------------------------------------
 setlocal
@@ -14,12 +16,13 @@ if not exist "venv\Scripts\python.exe" (
     if errorlevel 1 goto :no_python
 )
 
-"venv\Scripts\python.exe" -c "import streamlit, pyvis, networkx, openai, sentence_transformers, neo4j, dotenv" >nul 2>&1
+fc /b requirements.txt "venv\requirements.installed" >nul 2>&1
 if errorlevel 1 (
-    echo [Setup] Installiere Pakete - beim ersten Mal dauert das einige Minuten ...
+    echo [Setup] Installiere Pakete aus src\requirements.txt - beim ersten Mal dauert das einige Minuten ...
     "venv\Scripts\python.exe" -m pip install --upgrade pip
-    "venv\Scripts\python.exe" -m pip install -r gui\requirements.txt
+    "venv\Scripts\python.exe" -m pip install -r requirements.txt
     if errorlevel 1 goto :pip_failed
+    copy /y requirements.txt "venv\requirements.installed" >nul
 )
 
 if not exist ".env" (

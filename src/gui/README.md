@@ -16,7 +16,9 @@ Auf einer zweiten Seite lassen sich einzelne Pipeline-Funktionen ein- und aussch
 | Windows | `src\gui\start_gui.bat` doppelklicken |
 | Linux / macOS | `./src/gui/start_gui.sh` |
 
-Das Skript legt beim ersten Start `src/venv` an und installiert die Pakete aus [`requirements.txt`](requirements.txt). Das dauert einige Minuten, weil PyTorch für den Cross-Encoder dabei ist. Danach öffnet sich die GUI im Browser unter <http://localhost:8501>. Beenden mit `Strg+C` im Terminal.
+Die GUI nutzt die **gemeinsame Projekt-Umgebung** `src/venv` und die **gemeinsame Paketliste** [`src/requirements.txt`](../requirements.txt), also dieselbe Umgebung wie im Haupt-README unter *Get Started*. Es gibt keine eigene GUI-Umgebung.
+
+Das Skript legt `src/venv` an, falls es noch nicht existiert, und installiert die Pakete aus `src/requirements.txt`. Der erste Start dauert deshalb einige Minuten (PyTorch, docling …). Danach installiert es nur noch neu, wenn sich `src/requirements.txt` geändert hat; dafür merkt es sich die zuletzt installierte Version in `src/venv/requirements.installed`. Anschließend öffnet sich die GUI im Browser unter <http://localhost:8501>. Beenden mit `Strg+C` im Terminal.
 
 **Voraussetzungen**
 - Python 3.10 oder neuer im `PATH`
@@ -24,12 +26,14 @@ Das Skript legt beim ersten Start `src/venv` an und installiert die Pakete aus [
 - Neo4j ist **nicht** nötig. Der KG wird standardmäßig direkt aus der CSV-Datei geladen.
 - Beim ersten Run wird der Cross-Encoder (ca. 90 MB) von Hugging Face geladen. Dafür braucht es einmalig Internet.
 
-**Manuell starten** (z. B. in einem vorhandenen venv):
+**Manuell starten** (im aktivierten `src/venv`, eingerichtet wie im Haupt-README):
 ```bash
 cd src
-pip install -r gui/requirements.txt
+pip install -r requirements.txt
 streamlit run gui/app.py
 ```
+
+Neue Pakete, egal ob für GUI, KG-Erzeugung oder QA, gehören in `src/requirements.txt`. Die Startskripte installieren sie beim nächsten Start automatisch nach.
 
 ---
 
@@ -82,7 +86,6 @@ src/gui/
 ├── resources.py         # Session-Konfiguration, gecachte Ressourcen (KG, LLM, Cross-Encoder)
 ├── settings_store.py    # Standardwerte, Pfade, settings.json
 ├── graphtrace_import.py # importiert kg-llm-ir-local/proposed_approach/GraphTRACE.py
-├── requirements.txt
 ├── start_gui.bat / start_gui.sh
 └── README.md
 ```

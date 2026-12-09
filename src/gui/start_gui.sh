@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # ---------------------------------------------------------------------------
 # GraphTrace GUI starten (Linux / macOS):  ./src/gui/start_gui.sh
-#  1. legt beim ersten Start die virtuelle Umgebung src/venv an
-#  2. installiert fehlende Pakete aus src/gui/requirements.txt
+#  1. legt beim ersten Start die gemeinsame Projekt-Umgebung src/venv an
+#  2. installiert die Pakete aus src/requirements.txt - beim ersten Start und
+#     immer dann, wenn sich requirements.txt seit der letzten Installation
+#     geaendert hat (Kopie in src/venv/requirements.installed)
 #  3. startet die GUI im Browser (http://localhost:8501)
 # ---------------------------------------------------------------------------
 set -e
@@ -14,10 +16,11 @@ if [ ! -x venv/bin/python ]; then
     "$PYTHON" -m venv venv
 fi
 
-if ! venv/bin/python -c "import streamlit, pyvis, networkx, openai, sentence_transformers, neo4j, dotenv" >/dev/null 2>&1; then
-    echo "[Setup] Installiere Pakete - beim ersten Mal dauert das einige Minuten ..."
+if ! cmp -s requirements.txt venv/requirements.installed; then
+    echo "[Setup] Installiere Pakete aus src/requirements.txt - beim ersten Mal dauert das einige Minuten ..."
     venv/bin/python -m pip install --upgrade pip
-    venv/bin/python -m pip install -r gui/requirements.txt
+    venv/bin/python -m pip install -r requirements.txt
+    cp requirements.txt venv/requirements.installed
 fi
 
 if [ ! -f .env ]; then

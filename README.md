@@ -68,14 +68,16 @@ step; switch pipeline functions on/off on a second page.
    - Linux / macOS: run `./src/gui/start_gui.sh` in a terminal
 3. The browser opens <http://localhost:8501> automatically. The first start
    takes a few minutes, because the script creates `src/venv` and installs
-   the requirements; later starts take a few seconds.
+   `src/requirements.txt`; later starts take a few seconds (packages are only
+   reinstalled when `src/requirements.txt` has changed).
 4. **Stop:** press `Ctrl+C` in the terminal window.
 
-Manual start (with an already activated venv):
+The GUI uses the same environment as described in *Get Started*
+(`src/venv` + `src/requirements.txt`), so with an already set up and
+activated venv it can also be started manually:
 
 ```bash
 cd src
-pip install -r gui/requirements.txt
 streamlit run gui/app.py
 ```
 
