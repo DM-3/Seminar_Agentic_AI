@@ -492,17 +492,22 @@ def GraphTRACE(QA_df, output_name, client, model, driver, cross_encoder,
 
         if not subqueries:
             print(f"\nNO SUBQUERIES for Query: {query}")
-        if not paths:
-            print(f"\nNO PATHS for these found entities: {found_entities}")
 
         final_paths = []
+        found_entities = []
+        missing = []
         seen = set()
 
         for subquery in subqueries:
             extracted_entities = json_chat(client, model, system_prompt, subquery, "entities",
                                            max_entities_tokens, temperature, max_attempts)
-            found_entities, missing = check_entities_in_kg(extracted_entities, driver)
-            paths = find_paths_between_entities(found_entities, driver)
+            sub_found_entities, sub_missing = check_entities_in_kg(extracted_entities, driver)
+            found_entities.append(sub_found_entities)
+            missing.append(sub_missing)
+            paths = find_paths_between_entities(sub_found_entities, driver)
+            if not paths:
+                print(f"\nNO PATHS for these found entities: {sub_found_entities}")
+
             top_paths = rank_paths_by_relevance(subquery, paths, cross_encoder, top_k=top_k)
             for path in top_paths:
                 path_tuple = tuple(path)
