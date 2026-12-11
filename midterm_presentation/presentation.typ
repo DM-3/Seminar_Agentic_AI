@@ -41,4 +41,9 @@
 
 
 
-#bibliography("../bibliography/references.bib")
+#{
+  set heading(outlined: false)
+  show heading.where(level: 1): it => heading(level: 2, it.body, outlined: true)
+  set text(size: tubaf.sizes.small)
+  bibliography("../bibliography/references.bib", title: "Quellen")
+}
