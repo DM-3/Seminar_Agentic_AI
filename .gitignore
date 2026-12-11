@@ -1,3 +1,4 @@
 bibliography/individual/
+__pycache__/
 venv/
 .env
