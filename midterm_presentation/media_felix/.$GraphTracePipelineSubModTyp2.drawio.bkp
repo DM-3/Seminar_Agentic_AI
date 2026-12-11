@@ -1,0 +1,77 @@
+<mxfile host="Electron">
+  <diagram name="Page-1" id="M-bt-HRkVfTnv0x3U7h7">
+    <mxGraphModel dx="988" dy="594" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-27" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="Ko_FHm9bshE2UUtyTxtp-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-4" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-9" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-8" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_1;whiteSpace=wrap;perimeter=ellipsePerimeter;" value="Query" vertex="1">
+          <mxGeometry height="60" width="100" x="80" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-18" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Subquery&lt;div&gt;Extraction&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="100" x="260" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-13" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Entity&lt;div&gt;Extraction&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="100" x="260" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-15" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-12" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Path Generation" vertex="1">
+          <mxGeometry height="60" width="120" x="430" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-17" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-14" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Pathranking" vertex="1">
+          <mxGeometry height="60" width="120" x="630" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-16" parent="1" style="whiteSpace=wrap;html=1;rounded=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Answer&lt;div&gt;Generation&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="830" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-19" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Answer" vertex="1">
+          <mxGeometry height="60" width="100" x="840" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-20" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ko_FHm9bshE2UUtyTxtp-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-24" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="Ko_FHm9bshE2UUtyTxtp-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-25" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="Ko_FHm9bshE2UUtyTxtp-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-26" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="Ko_FHm9bshE2UUtyTxtp-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-21" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;" value="LLM" vertex="1">
+          <mxGeometry height="80" width="120" x="630" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-23" edge="1" parent="1" source="Ko_FHm9bshE2UUtyTxtp-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="Ko_FHm9bshE2UUtyTxtp-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ko_FHm9bshE2UUtyTxtp-22" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;" value="KG" vertex="1">
+          <mxGeometry height="60" width="60" x="460" y="270" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
