@@ -1,0 +1,21 @@
+Local model: swift-1.5-iq2_xs @ http://127.0.0.1:18500/v1
+Neo4j connection successful!
+Loading weights: 100%|████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 105/105 [00:00<00:00, 8477.75it/s]
+
+### Dataset: Converging ###
+START GraphTRACE()
+Progress: 90/90  elapsed=251m24s  eta=0m00s
+Saved: ./evaluation/results/GraphTRACE-Local_Converging.csv (90 rows)
+END GraphTRACE()
+
+### Dataset: Divergent ###
+START GraphTRACE()
+Progress: 90/90  elapsed=250m58s  eta=0m00s
+Saved: ./evaluation/results/GraphTRACE-Local_Divergent.csv (90 rows)
+END GraphTRACE()
+
+### Dataset: Linear ###
+START GraphTRACE()
+Progress: 87/87  elapsed=243m41s  eta=0m00s
+Saved: ./evaluation/results/GraphTRACE-Local_Linear.csv (87 rows)
+END GraphTRACE()

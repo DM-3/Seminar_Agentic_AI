@@ -118,9 +118,9 @@ def build_client(use_local=False, base_url=None, api_key=None, model=None):
         return client, model or os.getenv("LLM_MODEL", "qwen3.8-27b")
 
 
-    base_url = base_url or os.getenv("STRATA_BASE_URL")
-    api_key = api_key or os.getenv("STRATA_API_KEY")
-    model = model or os.getenv("STRATA_MODEL")
+    base_url = os.getenv("STRATA_BASE_URL")
+    api_key = os.getenv("STRATA_API_KEY")
+    model = os.getenv("STRATA_MODEL")
 
     if not base_url:
         for url, key, cfg_model in discover_strata_instance():
