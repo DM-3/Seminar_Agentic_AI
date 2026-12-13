@@ -12,3 +12,8 @@ openai
 pydantic
 python-dotenv
 docling
+
+# GUI (src/gui)
+streamlit>=1.46
+pyvis>=0.3.2
+networkx>=3.0

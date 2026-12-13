@@ -2,3 +2,7 @@ bibliography/individual/
 __pycache__/
 venv/
 .env
+
+# GUI: lokale Einstellungen
+src/gui/settings.json
+__pycache__/
