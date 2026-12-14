@@ -132,6 +132,17 @@
     #image("media_felix/SaiaAPI.png", width: 10cm)
   ]
 ]
+#pagebreak()
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1cm
+)[
+  *Approach 1: Strata*
+][
+  #box(stroke: 1pt)[
+    #image("media_felix/ModelComparison.png", width: 10cm)
+  ]
+]
 
 == Knowledge Graphen                // Martin
 #grid(
