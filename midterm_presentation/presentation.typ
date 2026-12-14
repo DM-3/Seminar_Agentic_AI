@@ -10,14 +10,48 @@
   lang: "de"
 )
 
-#outline(depth: 2)
+#outline(depth: 1)
 
-== Einleitung
-=== Knowledge Graphen & GraphTrace   // Martin
-- Warum notwendig?
-- Paper vorstellen
+= Einleitung
 
-=== Forschungsfragen                 // individuell
+- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten in natürlicher Sprache mit starkem kontextuellem Verständnis. 
+- Das Wissen des Sprachmodells selbst stammt aus den Trainingsdaten und ist innerhalb der vielen Parameter des Modells gespeichert.
+- daraus ergeben sich folgende Schwächen @LLMStruggles2023:
+  - Wissen ist statisch
+  - Wissen spiegelt Lücken in den Trainingsdaten ()
+  - Wissen ist nicht tiefgründig genug
+  - -> Halluzinationen, knowledge cutoff date
+- -> denkbar besser Ansatz: Fähigkeiten der Textverarbeitung mit dynamischen Quellen kombinieren
+
+== RAG & Knowledge Graphen          // Martin
+*Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021.
+- Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
+- Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
+- Multi-hop-Anfragen benötigen 
+
+*Knowledge Graphen:* Wissensbasis welche neben indizierbaren Entitäten auch Zusammenhänge zwischen den Entitäten abbildet.
+- Vorbereitung der Daten:
+  - entity extraction, relation extraction, entity alignment
+  - end-to-end extraction
+- GraphRAG @GraphRAG2025, Think-On-Graph @ThinkOnGraph2024, GRAG @GRAG2025, LazyGraphRAG, LEGO-GraphRAG...
+
+== GraphTrace                       // Martin
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1cm
+)[
+  Retrieval Framework für Multi-Hop Anfragen @GraphTrace2025
+  - Entity Extraction
+  - Path Finding
+  - Query Decomposition
+  - Path Ranking
+  - Aggregation
+  - Answer Generation
+][
+  #image("media_martin/graphtrace_pipeline.png", height: 10cm)
+]
+
+== Forschungsfragen                 // individuell
 - Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
 - Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
 - Wie wirken sich Veränderungen an der modularen Pipeline aus?
@@ -25,31 +59,43 @@
 #bjoern.forschungsfrage                // Björn
 
 
-== Literaturrecherche                //...
+= Literaturrecherche                //...
 
 
-== Stand des Projektes
-=== Docker                           // Ben
-=== GUI                              // Björn
+= Stand des Projektes
+== Docker                           // Ben
+== GUI                              // Björn
 #bjoern.gui
-=== Academic Cloud Pipeline          // Felix
-=== Knowledge Graphen                // Martin
+== Academic Cloud Pipeline          // Felix
+== Knowledge Graphen                // Martin
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1cm
+)[
+  *Pdf Parsing:*
+  - docling
+  - Beschreibung von Bildern über SmolVLM
+  - Ausgabe
+    - Markdown: gesamter Text als Kontext für Extraktion
+    - JSON: Differenzierung einzelner Textelemente
 
+  *KG Extraktion*
+  - end-to-end Prototyp mit Deepseek V4 Flash (1M Token Context Window)
+][
+  #box(stroke: 1pt)[
+    #image("media_martin/source_referencing.png", height: 10cm)
+  ]
+]
 
-== Ausblick                          // individuell
-=== Probleme
-=== Lösungsideen
+= Ausblick                          // individuell
+== Probleme
+== Lösungsideen
 
 #bjoern.ausblick                       // Björn
 
 
-== Diskussion & Fragen
+= Diskussion & Fragen
 
 
 
-#{
-  set heading(outlined: false)
-  show heading.where(level: 1): it => heading(level: 2, it.body, outlined: true)
-  set text(size: tubaf.sizes.small)
-  bibliography("../bibliography/references.bib", title: "Quellen")
-}
+#bibliography("../bibliography/references.bib", title: "Quellen")
