@@ -21,7 +21,7 @@ from docling.datamodel.accelerator_options import (
 
 
 SRC = "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-7810-Automotive-Microcontrollers-ATmega328P_Datasheet.pdf"
-DST = "ATmega328P_Datasheet"
+DST = "data/ATmega328P_Datasheet"
 
 total_pages = 294
 chunk_size = 50

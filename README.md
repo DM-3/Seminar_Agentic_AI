@@ -42,9 +42,9 @@ Seminar_Agentic_AI/
 ## Knowledge Graph Construction
 - convert source documents to structured data (docling)
 ```bash
-source src/venv/bin/activate
-cd src/data
-python3 parse_pdf.py
+cd src
+source venv/bin/activate
+python3 data/parse_pdf.py
 ```
 - named entity recognition
 - relation extraction
