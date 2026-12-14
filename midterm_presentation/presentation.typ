@@ -98,9 +98,11 @@
 
 = Forschungsfragen
 == Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
+
+#pagebreak()
 == Wie wirken sich Veränderungen an der modularen Pipeline aus?
 
-
+#pagebreak()
 == Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
 #red_box[
   GraphTrace übergibt die ausgewählten Pfade als unnummerierte Python-Liste an
@@ -135,7 +137,8 @@
 
 
 == Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAG System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?
-
+#v(1em)
+#set par(leading: 0.8em)
 - *Antwortkorrektheit:* Ist die gegebene Antwort sachlich richtig und vollständig?
 - *Belegtreue:* Belegen die angegebenen Quellen die jeweilige Aussage und lassen sie sich in der Dokumentation überprüfen?
 - *Laufzeit:* Wie lange dauert eine Anfrage vom Eingang der Frage bis zur fertigen Antwort?
@@ -185,7 +188,7 @@
   ]
 )
 
-
+#pagebreak()
 == Stand: Academic Cloud
 
   *Gpt 4o in Graphtrace*
