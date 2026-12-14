@@ -96,7 +96,43 @@
 
 == GUI                              // Björn
 #bjoern.gui
-== Academic Cloud Pipeline          // Felix
+== Academic Cloud                   // Felix
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1cm
+)[
+  *Gpt 4o in Graphtrace*
+][
+  #box(stroke: 1pt)[
+    #image("media_felix/kg-llm-ir1.png", width: 10cm)
+    #image("media_felix/kg-llm-ir2.png", width: 10cm)
+  ]
+]
+#pagebreak()
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1cm
+)[
+  *Approach 1: Strata*
+][
+  #box(stroke: 1pt)[
+    #image("media_felix/Strata.png", width: 10cm)
+    #image("media_felix/StrataAutodiscovery.png", height: 10cm)
+    #image("media_felix/StrataRuntime.png",width: 10cm)
+  ]
+]
+#pagebreak()
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1cm
+)[
+  *Approach 2: Accedemic Cloud*
+][
+  #box(stroke: 1pt)[
+    #image("media_felix/SaiaAPI.png", width: 10cm)
+  ]
+]
+
 == Knowledge Graphen                // Martin
 #grid(
   columns: (1fr, 1fr),
