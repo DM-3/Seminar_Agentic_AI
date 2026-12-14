@@ -122,11 +122,6 @@
 == Lösungsideen
 
 #bjoern.ausblick                       // Björn
-=======
-=== Docker                           // Ben
-=== GUI                              // Björn
-=== Academic Cloud / Pipeline        // Felix
-=== Knowledge Graphen                // Martin
 
 
 = Diskussion & Fragen
