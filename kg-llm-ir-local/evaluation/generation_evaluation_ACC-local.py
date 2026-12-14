@@ -476,7 +476,7 @@ def calculate_average_winner_percentage(csv_paths):
             winner_col = f"{crit}_winner"
             counts = df[winner_col].value_counts().sort_index()
             total = counts.sum()
-            for idx in range(1, 8):
+            for idx in range(1, 3):
                 name = approach_map[idx]
                 count = counts.get(idx, 0)
                 result.loc[crit, name] = count / total * 100
@@ -546,15 +546,9 @@ if __name__ == "__main__":
     else:
         # Aggregate the published run results
         for label, paths in [
-            ("Converging", ["generation_evaluation_Converging_run1.csv",
-                            "generation_evaluation_Converging_run2.csv",
-                            "generation_evaluation_Converging_run3.csv"]),
-            ("Divergent", ["generation_evaluation_Divergent_run1.csv",
-                           "generation_evaluation_Divergent_run2.csv",
-                           "generation_evaluation_Divergent_run3.csv"]),
-            ("Linear", ["generation_evaluation_Linear_run1.csv",
-                        "generation_evaluation_Linear_run2.csv",
-                        "generation_evaluation_Linear_run3.csv"]),
+            ("Converging", ["generation_evaluation_ACC_Converging_run1.csv"]),
+            ("Divergent", ["generation_evaluation_ACC_Divergent_run1.csv"]),
+            ("Linear", ["generation_evaluation_ACC_Linear_run1.csv"]),
         ]:
             print(f"\nGeneration Evaluation - {label} - ### Average ###")
             calculate_average_winner_percentage(paths)

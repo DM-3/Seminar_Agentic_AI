@@ -14,7 +14,7 @@
 
 = Einleitung
 
-- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten in natürlicher Sprache mit starkem kontextuellem Verständnis. 
+- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten in natürlicher Sprache mit starkem kontextuellem Verständnis.
 - Das Wissen des Sprachmodells selbst stammt aus den Trainingsdaten und ist innerhalb der vielen Parameter des Modells gespeichert.
 - daraus ergeben sich folgende Schwächen @LLMStruggles2023:
   - Wissen ist statisch
@@ -27,7 +27,7 @@
 *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021.
 - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
 - Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
-- Multi-hop-Anfragen benötigen 
+- Multi-hop-Anfragen benötigen
 
 *Knowledge Graphen:* Wissensbasis welche neben indizierbaren Entitäten auch Zusammenhänge zwischen den Entitäten abbildet.
 - Vorbereitung der Daten:
@@ -122,6 +122,11 @@
 == Lösungsideen
 
 #bjoern.ausblick                       // Björn
+=======
+=== Docker                           // Ben
+=== GUI                              // Björn
+=== Academic Cloud / Pipeline        // Felix
+=== Knowledge Graphen                // Martin
 
 
 = Diskussion & Fragen
