@@ -1,19 +1,54 @@
 #import "../TUBAF_typst_template/tubaf_template.typ" as tubaf
-#import "slides_bjoern.typ" as bjoern
+
+#let _blau = tubaf.colors.Dunkelblau
+#let _uniblau = tubaf.colors.Uniblau
+
+// kleiner Kasten für die Pipeline-Grafik
+#let _step(body, hl: false) = box(
+  fill: if hl { _uniblau.lighten(80%) } else { luma(242) },
+  stroke: if hl { 1pt + _uniblau } else { 0.6pt + luma(170) },
+  inset: (x: 7pt, y: 6pt),
+  radius: 3pt,
+  text(size: 11pt, body),
+)
+#let _arrow = text(size: 13pt, fill: luma(120))[→]
+
+#let red_box(body) = tubaf._create-box(
+  [], body,
+  rgb("#f8d7da").lighten(20%),
+  rgb("#721c24"),
+  rgb("#dc3545")
+)
 
 
 #show: tubaf.presentation.with(
   title: "Knowledge Graphen & GraphTrace",
   subtitle: [Projektseminar Informatik/Robotik\ Agentic AI WS 2026/27],
-  author: "Prof. Dr.-Ing. Dr. h.c. Nick Nayme, Shorton Kreditz",
-  bottom-text: [#tubaf.longdate(datetime.today())\ Wintersemester],
+  author: "B. Muchow, F. Görg, B. Weckend, M. Werner",
+  bottom-text: [#tubaf.longdate(datetime(day: 16, month: 12, year: 2026), lang: "de")\ 
+                Wintersemester],
   lang: "de"
 )
 
 #outline(depth: 1)
 
+#show heading.where(level: 1): it => {
+  pagebreak(weak: true)
+  align(horizon + center, text(size: 30pt, fill: tubaf.colors.Dunkelblau, it.body))
+  pagebreak()
+}
+
+
+
+
+
+// ---------------------------------------------------------------------------
+// Einleitung
+// ---------------------------------------------------------------------------
+
 = Einleitung
 
+== Large Language Modelle
 - Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten in natürlicher Sprache mit starkem kontextuellem Verständnis.
 - Das Wissen des Sprachmodells selbst stammt aus den Trainingsdaten und ist innerhalb der vielen Parameter des Modells gespeichert.
 - daraus ergeben sich folgende Schwächen @LLMStruggles2023:
@@ -23,7 +58,8 @@
   - -> Halluzinationen, knowledge cutoff date
 - -> denkbar besser Ansatz: Fähigkeiten der Textverarbeitung mit dynamischen Quellen kombinieren
 
-== RAG & Knowledge Graphen          // Martin
+
+== RAG & Knowledge Graphen
 *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021.
 - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
 - Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
@@ -35,7 +71,8 @@
   - end-to-end extraction
 - GraphRAG @GraphRAG2025, Think-On-Graph @ThinkOnGraph2024, GRAG @GRAG2025, LazyGraphRAG, LEGO-GraphRAG...
 
-== GraphTrace                       // Martin
+
+== GraphTrace
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1cm
@@ -51,18 +88,54 @@
   #image("media_martin/graphtrace_pipeline.png", height: 10cm)
 ]
 
-== Forschungsfragen                 // individuell
-- Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
-- Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
-- Wie wirken sich Veränderungen an der modularen Pipeline aus?
-- Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAg System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?
 
-#bjoern.forschungsfrage                // Björn
 
-#pagebreak() // Ben Forschungsfrage
-*Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAg System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?*
-#v(0.7em)
-#set par(leading: 1.1em)
+
+
+// ---------------------------------------------------------------------------
+// Forschungsfragen
+// ---------------------------------------------------------------------------
+
+= Forschungsfragen
+== Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
+== Wie wirken sich Veränderungen an der modularen Pipeline aus?
+
+
+== Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
+#red_box[
+  GraphTrace übergibt die ausgewählten Pfade als unnummerierte Python-Liste an
+  das LLM, und die Ranking-Scores werden verworfen @GraphTrace2025. Danach
+  ist nicht nachvollziehbar, *welcher Pfad die Antwort trägt*, welcher
+  ignoriert wurde und ob die Antwort Aussagen *ohne Grundlage* enthält.
+]
+
+#align(center)[
+  #_step[Frage] #_arrow #_step[Entitäten] #_arrow #_step[Pfadsuche] #_arrow
+  #_step[Ranking] #_arrow #_step(hl: true)[Kontext] #_arrow #_step(hl: true)[Antwort]
+]
+
+#block(inset: (left: 1em), stroke: (left: 2pt + _uniblau))[
+  *Inwieweit lässt sich nachvollziehen, welche der abgerufenen Graphpfade eine
+  Antwort tatsächlich stützen, und wie verlässlich sind dafür Pfadzitate, die
+  das LLM selbst angibt?*
+]
+
+#grid(
+  columns: (1fr, 1fr),
+  column-gutter: 1.2em,
+  [
+    - *Diagnose:* An welcher Stufe geht relevante Information verloren?
+    - *Nutzung:* Welche Kontextpfade beeinflussen die Antwort überhaupt?
+  ],
+  [
+    - *Treue:* Decken sich LLM-Zitate mit dem tatsächlichen Einfluss?
+    - *Nebenwirkung:* Verändert das Zitieren die Antwortqualität?
+  ],
+)
+
+
+== Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAG System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?
+
 - *Antwortkorrektheit:* Ist die gegebene Antwort sachlich richtig und vollständig?
 - *Belegtreue:* Belegen die angegebenen Quellen die jeweilige Aussage und lassen sie sich in der Dokumentation überprüfen?
 - *Laufzeit:* Wie lange dauert eine Anfrage vom Eingang der Frage bis zur fertigen Antwort?
@@ -70,33 +143,50 @@
 - Die Auswertung benötigt Referenzantworten und überprüfbare Fundstellen. Die Verknüpfung von Graphknoten mit Quellen und Textstellen ist dafür eine wichtige Voraussetzung.
 
 
-= Literaturrecherche                //...
 
 
-== Stand des Projektes
-// Ben
+
+// ---------------------------------------------------------------------------
+// Stand des Projektes
+// ---------------------------------------------------------------------------
+
+= Stand des Projektes
+
+== Stand: Docker
+#block(width: 15cm)[
+  - *Ziel:* GUI unter Windows und Linux starten, ohne Python oder Pakete lokal zu installieren.
+  
+  - *Image:* Enthält Python, Abhängigkeiten, GUI, Knowledge Graph und den Standard-Cross-Encoder. Das Modell im Image verkürzt den ersten Start, vergrößert aber den Download.
+  
+  - *Sicherheit:* Der API-Key wird nicht ins Image eingebaut, sondern beim Start über eine lokale `.env`-Datei übergeben.
+
+  - *Stand:* Dockerfile und Compose-Datei sind vorbereitet. Plattformtests und Veröffentlichung als GHCR-Image stehen noch an.
+]
+#place(top + right, dy: -9mm, image("media_ben/mermaid-diagram-2026-12-14-001201.png", height: 12.5cm))
+
+
+== Stand: GUI-Prototyp
 #grid(
-  columns: (1.2fr, 0.8fr),
+  columns: (1.1fr, 1fr),
   column-gutter: 1cm,
-  align: top,
   [
-    === Docker
-    #v(1em)
-    - *Ziel:* GUI unter Windows und Linux starten, ohne Python oder Pakete lokal zu installieren.
-    - *Image:* Enthält Python, Abhängigkeiten, GUI, Knowledge Graph und den Standard-Cross-Encoder. Das Modell im Image verkürzt den ersten Start, vergrößert aber den Download.
-    - *Sicherheit:* Der API-Key wird nicht ins Image eingebaut, sondern beim Start über eine lokale `.env`-Datei übergeben.
-    - *Stand:* Dockerfile und Compose-Datei sind vorbereitet. Plattformtests und Veröffentlichung als GHCR-Image stehen noch an.
-  ],
-  [
-    #align(center)[
-      #image("media_ben/mermaid-diagram-2026-12-14-001201.png", height: 12cm)
-    ]
-  ],
+    - Streamlit-App, Start per Doppelklick (`start_gui.bat`), gemeinsame
+      Projekt-Umgebung
+
+    - *Run:* Frage #sym.arrow Antwort, verwendete Pfade im Graphen,
+      alle Zwischenschritte (Entitäten, Subqueries, Ranking-Scores, Prompt)
+    - *KG-Explorer:* Umgebung beliebiger Entitäten
+    - *Funktionen:* Pipeline-Schritte ein-/ausschaltbar #sym.arrow
+      Ablationen direkt in der Oberfläche
+    - KG aus CSV (Neo4j optional), LLM über AcademicCloud oder lokal
+  ],[
+    #image("media_bjoern/gui_explorer.png", height: 64mm)
+    #image("media_bjoern/gui_funktionen.png", width: 112mm)
+  ]
 )
 
-== GUI                              // Björn
-#bjoern.gui
-== Academic Cloud                   // Felix
+
+== Stand: Academic Cloud
 
   *Gpt 4o in Graphtrace*
   #image("media_felix/kg-llm-ir1.png", height: 6cm)
@@ -123,7 +213,8 @@
   *Model Vergleich*
     #image("media_felix/ModelComparison.png", height: 10cm)
 
-== Knowledge Graphen                // Martin
+
+== Stand: Knowledge Graphen
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1cm
@@ -143,15 +234,54 @@
   ]
 ]
 
-= Ausblick                          // individuell
-== Probleme
-== Lösungsideen
 
-#bjoern.ausblick                       // Björn
 
+
+
+// ---------------------------------------------------------------------------
+// Ausblick
+// ---------------------------------------------------------------------------
+
+= Ausblick
+
+== Ausblick: Erklärbarkeit in GraphTrace
+
+*Nächste Schritte*
++ *Trichteranalyse* mit den Referenzpfaden der QA-Daten #h(1fr) _bis 08.01._
+
++ *Prompt-Varianten:* nummerierte Pfade, Pfad-Zitate
+
++ *Jede Aussage prüfen:* gestützt? zitiert? kausal (Leave-one-out)? #h(1fr) _bis 22.01._
+
++ GUI-Tab *„Erklärung“*: genutzte vs. ungenutzte Pfade
+
++ *Auswertung* auf ca. 40 Fragen inkl. Fragen ohne Antwort im KG #h(1fr) _bis 03.02._
+
+
+== Ausblick: Erklärbarkeit in GraphTrace
+#table(
+  columns: (1fr, 1fr),
+  inset: 7mm,
+  stroke: 0.5pt + luma(190),
+  fill: (_, y) => if y == 0 { tubaf.colors.Uniblau.lighten(85%) },
+  align: horizon,
+  table.header[*Problem*][*Lösungsidee*],
+  [LLM als Bewerter ist selbst unsicher], [Stichprobe von Hand prüfen],
+  [Antworten schwanken trotz Temperatur 0], [Rauschgrenze durch Wiederholungen],
+  [Referenzpfad ist nicht der einzig richtige], [Trichter vorsichtig interpretieren],
+  [Zitieren kann die Antwort verändern], [Varianten mit/ohne Zitat vergleichen],
+)
+
+
+
+
+
+// ---------------------------------------------------------------------------
+// Diskussion & Fragen
+// ---------------------------------------------------------------------------
 
 = Diskussion & Fragen
 
 
-
+#set text(size: 13pt)
 #bibliography("../bibliography/references.bib", title: "Quellen")
