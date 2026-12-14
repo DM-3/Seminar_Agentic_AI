@@ -55,15 +55,45 @@
 - Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
 - Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
 - Wie wirken sich Veränderungen an der modularen Pipeline aus?
+- Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAg System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?
 
 #bjoern.forschungsfrage                // Björn
+
+#pagebreak() // Ben Forschungsfrage
+*Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAg System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?*
+#v(0.7em)
+#set par(leading: 1.1em)
+- *Antwortkorrektheit:* Ist die gegebene Antwort sachlich richtig und vollständig?
+- *Belegtreue:* Belegen die angegebenen Quellen die jeweilige Aussage und lassen sie sich in der Dokumentation überprüfen?
+- *Laufzeit:* Wie lange dauert eine Anfrage vom Eingang der Frage bis zur fertigen Antwort?
+- Für einen fairen Vergleich bleiben Dokumente, Fragen und Sprachmodell gleich.
+- Die Auswertung benötigt Referenzantworten und überprüfbare Fundstellen. Die Verknüpfung von Graphknoten mit Quellen und Textstellen ist dafür eine wichtige Voraussetzung.
 
 
 = Literaturrecherche                //...
 
 
-= Stand des Projektes
-== Docker                           // Ben
+== Stand des Projektes
+// Ben
+#grid(
+  columns: (1.2fr, 0.8fr),
+  column-gutter: 1cm,
+  align: top,
+  [
+    === Docker
+    #v(1em)
+    - *Ziel:* GUI unter Windows und Linux starten, ohne Python oder Pakete lokal zu installieren.
+    - *Image:* Enthält Python, Abhängigkeiten, GUI, Knowledge Graph und den Standard-Cross-Encoder. Das Modell im Image verkürzt den ersten Start, vergrößert aber den Download.
+    - *Sicherheit:* Der API-Key wird nicht ins Image eingebaut, sondern beim Start über eine lokale `.env`-Datei übergeben.
+    - *Stand:* Dockerfile und Compose-Datei sind vorbereitet. Plattformtests und Veröffentlichung als GHCR-Image stehen noch an.
+  ],
+  [
+    #align(center)[
+      #image("media_ben/mermaid-diagram-2026-12-14-001201.png", height: 12cm)
+    ]
+  ],
+)
+
 == GUI                              // Björn
 #bjoern.gui
 == Academic Cloud Pipeline          // Felix
