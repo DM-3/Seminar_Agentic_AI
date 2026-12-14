@@ -97,52 +97,31 @@
 == GUI                              // Björn
 #bjoern.gui
 == Academic Cloud                   // Felix
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1cm
-)[
+
   *Gpt 4o in Graphtrace*
-][
-  #box(stroke: 1pt)[
-    #image("media_felix/kg-llm-ir1.png", width: 10cm)
-    #image("media_felix/kg-llm-ir2.png", width: 10cm)
-  ]
-]
+  #image("media_felix/kg-llm-ir1.png", height: 6cm)
+  #image("media_felix/kg-llm-ir2.png", height: 3cm)
+
 #pagebreak()
 #grid(
   columns: (1fr, 1fr),
   column-gutter: 1cm
 )[
   *Approach 1: Strata*
+  #image("media_felix/StrataAutodiscovery.png", height: 10cm)
 ][
-  #box(stroke: 1pt)[
-    #image("media_felix/Strata.png", width: 10cm)
-    #image("media_felix/StrataAutodiscovery.png", height: 10cm)
-    #image("media_felix/StrataRuntime.png",width: 10cm)
-  ]
+    #image("media_felix/Strata.png", width: 12cm)
+
 ]
 #pagebreak()
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1cm
-)[
+#image("media_felix/StrataRuntime.png",width: 25cm)
+#pagebreak()
   *Approach 2: Accedemic Cloud*
-][
-  #box(stroke: 1pt)[
-    #image("media_felix/SaiaAPI.png", width: 10cm)
-  ]
-]
+    #image("media_felix/SaiaAPI.png", height: 10cm)
+
 #pagebreak()
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1cm
-)[
-  *Approach 1: Strata*
-][
-  #box(stroke: 1pt)[
-    #image("media_felix/ModelComparison.png", width: 10cm)
-  ]
-]
+  *Model Vergleich*
+    #image("media_felix/ModelComparison.png", height: 10cm)
 
 == Knowledge Graphen                // Martin
 #grid(
