@@ -1,4 +1,5 @@
 #import "../TUBAF_typst_template/tubaf_template.typ" as tubaf
+#import "slides_bjoern.typ" as bjoern
 
 
 #show: tubaf.presentation.with(
@@ -21,6 +22,8 @@
 - Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
 - Wie wirken sich Veränderungen an der modularen Pipeline aus?
 
+#bjoern.forschungsfrage                // Björn
+
 
 == Literaturrecherche                //...
 
@@ -28,6 +31,7 @@
 == Stand des Projektes
 === Docker                           // Ben
 === GUI                              // Björn
+#bjoern.gui
 === Academic Cloud Pipeline          // Felix
 === Knowledge Graphen                // Martin
 
@@ -35,6 +39,8 @@
 == Ausblick                          // individuell
 === Probleme
 === Lösungsideen
+
+#bjoern.ausblick                       // Björn
 
 
 == Diskussion & Fragen
