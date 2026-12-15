@@ -102,6 +102,11 @@
 #pagebreak()
 == Wie wirken sich Veränderungen an der modularen Pipeline aus?
 
+#align(center)[
+  #image("media_felix/GraphTracePipelineTyp2.drawio.png", height: 5cm)
+  #image("media_felix/GraphTracePipelineSubModTyp2.drawio.png", height: 5cm)
+]
+
 #pagebreak()
 == Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
 #red_box[
