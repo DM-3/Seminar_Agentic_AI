@@ -393,7 +393,7 @@
 
 = Stand des Projektes
 
-== Stand: Docker
+== Docker
 #block(width: 15.2cm)[
   - *Ziel:* GUI unter Windows und Linux starten, ohne Python oder Pakete lokal zu installieren.
 
@@ -406,7 +406,7 @@
 #place(top + right, dy: -9mm, image("media_ben/mermaid-diagram-2026-12-14-001201.png", height: 12.5cm))
 
 
-== Stand: GUI-Prototyp
+== GUI-Prototyp
 #grid(
   columns: (1.1fr, 1fr),
   column-gutter: 1cm,
@@ -427,7 +427,7 @@
 )
 
 #pagebreak()
-== Stand: Academic Cloud
+== Academic Cloud
 
   *Gpt 4o in Graphtrace*
   #image("media_felix/kg-llm-ir1.png", height: 6cm)
@@ -454,24 +454,60 @@
     #image("media_felix/ModelComparison.png", height: 10cm)
 
 
-== Stand: Knowledge Graphen
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1cm
-)[
-  *Pdf Parsing:*
-  - docling
-  - Beschreibung von Bildern über SmolVLM
-  - Ausgabe
-    - Markdown: gesamter Text als Kontext für Extraktion
-    - JSON: Differenzierung einzelner Textelemente
-
-  *KG Extraktion*
-  - end-to-end Prototyp mit Deepseek V4 Flash (1M Token Context Window)
-][
-  #box(stroke: 1pt)[
-    #image("media_martin/source_referencing.png", height: 10cm)
+== Knowledge Graphen
+#grid(columns: (2fr, 1fr))[
+  #white_box[
+    *PDF Parsing:*
+    - Docling
+    - Beschreibung von Bildern über SmolVLM
+    - Ausgabe
+      - *Markdown*: gesamter Text als Kontext für Extraktion
+      - *JSON*: Differenzierung einzelner Textelemente
   ]
+][
+  #image("media_martin/docling.png")
+]
+
+
+== Knowledge Graphen
+#grid(columns: (2fr, 1fr))[
+  #white_box[
+    *PDF Parsing:*
+    - Docling
+    - Beschreibung von Bildern über SmolVLM
+    - Ausgabe
+      - *Markdown*: gesamter Text als Kontext für Extraktion
+      - *JSON*: Differenzierung einzelner Textelemente
+  ]
+
+  #white_box[
+    *KG Extraktion:*
+    - Prototyp End-to-End Extraction
+    - Deepseek V4 Flash (1M Token Context Window)
+  ]
+]
+#place(top + right, dx: -15mm, box(stroke: 1pt)[
+    #image("media_martin/source_referencing.png", height: 12cm)
+  ]
+)
+
+
+== Knowledge Graphen
+#box(stroke: 1pt, inset: 5mm, width: 100%)[
+  ```md
+  To drive the device from an external clock source, XTAL1 should be driven as shown in Figure 8-4. To run the device on an external clock, the CKSEL fuses must be programmed to '0000' (see Table 8-14).
+  ```
+]
+#align(center)[#math.arrow.b]
+#box(stroke: 1pt, inset: 5mm, width: 100%)[
+  ```csv
+  External clock source,   requires,               programming CKSEL fuses to '0000'  
+  ATmega328P,              uses,                   XTAL1 for external clock source  
+  XTAL1,                   should be driven for,   external clock source
+  ```
+]
+#red_box[
+  Die aktuelle End-to-End Extraktion weist eine schlechte Konkretisierung der Entitäten auf. #h(1fr)
 ]
 
 
