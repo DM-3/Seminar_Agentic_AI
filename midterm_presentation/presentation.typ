@@ -14,7 +14,7 @@
 #let _arrow = text(size: 13pt, fill: luma(120))[→]
 
 #let white_box(body) = tubaf._create-box(
-  [], body,
+  [], [#v(-3mm) #body],
   color.white,
   color.black,
   tubaf.colors.Uniblau,
@@ -59,6 +59,13 @@
   pagebreak()
 }
 
+#show figure.where(kind: image): set figure(supplement: "Abb.")
+#show figure.caption: it => text(size: 11pt)[
+  #it.supplement
+  #context it.counter.display(it.numbering)#it.separator
+  #it.body
+]
+
 
 
 
@@ -87,7 +94,7 @@
     - Wissen ist statisch
     - Wissen spiegelt Lücken in den Trainingsdaten
     - Wissen ist nicht tiefgründig genug
-    #sym.arrow _knowledge cutoff date_, Halluzinationen, ...
+    #sym.arrow Falschaussagen, Halluzinationen, ...
   ]
 ]
 
@@ -103,7 +110,7 @@
     - Wissen ist statisch
     - Wissen spiegelt Lücken in den Trainingsdaten
     - Wissen ist nicht tiefgründig genug
-    #sym.arrow _knowledge cutoff date_, Halluzinationen, ...
+    #sym.arrow Falschaussagen, Halluzinationen, ...
   ]
 ][
   #green_box[
@@ -116,27 +123,24 @@
 
 == RAG & Knowledge Graphen    // 1
 #white_box[
-  #v(-2mm)
   *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021. 
 
   - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
-  - Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
-  - Multi-hop-Anfragen benötigen
+  - Bei Anfrage: Suche nach geeigneten Quellen #sym.arrow Anfügen an Prompt #sym.arrow LLM generiert Antwort
+  - Multi-hop-Anfragen erfordern das Verknüpfen von mehreren Informationsquellen
 ]
 
 
 == RAG & Knowledge Graphen    // 2
 #white_box[
-  #v(-2mm)
   *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021. 
 
   - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
-  - Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
-  - Multi-hop-Anfragen benötigen
+  - Bei Anfrage: Suche nach geeigneten Quellen #sym.arrow Anfügen an Prompt #sym.arrow LLM generiert Antwort
+  - Multi-hop-Anfragen erfordern das Verknüpfen von mehreren Informationsquellen
 ]
 
 #white_box[
-  #v(-2mm)
   *Knowledge Graphen:* Wissensbasis welche neben indizierbaren Entitäten auch Zusammenhänge zwischen den Entitäten abbildet.
 
   - entity extraction, relation extraction, entity alignment
@@ -144,20 +148,132 @@
   - GraphRAG @GraphRAG2025, Think-On-Graph @ThinkOnGraph2024, GRAG @GRAG2025, LazyGraphRAG, LEGO-GraphRAG...
 ]
 
-== GraphTrace
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1cm
-)[
-  Retrieval Framework für Multi-Hop Anfragen @GraphTrace2025
-  - Entity Extraction
-  - Path Finding
-  - Query Decomposition
-  - Path Ranking
-  - Aggregation
-  - Answer Generation
+
+== GraphTrace     // 1
+
+#white_box[#box(width: 12.9cm)[
+  _"[A] novel retrieval framework that integrates a domain-specific knowledge graph (KG) with a large language model (LLM) to improve information retrieval for complex, multi-hop queries."_ @GraphTrace2025
+]]
+
+
+== GraphTrace     // 2
+
+#white_box[#box(width: 12.9cm)[
+  _"[A] novel retrieval framework that integrates a domain-specific knowledge graph (KG) with a large language model (LLM) to improve information retrieval for complex, multi-hop queries."_ @GraphTrace2025
+]]
+
+#white_box[#box(width: 12.9cm)[
+  Benchmark
+  - Knowledge Graph aus EcoRAG Datensatz
+  - Vergleich mit RAG- und GraphRAG-Ansätzen
+]]
+
+
+== GraphTrace     // 3
+
+#white_box[#box(width: 12.9cm)[
+  _"[A] novel retrieval framework that integrates a domain-specific knowledge graph (KG) with a large language model (LLM) to improve information retrieval for complex, multi-hop queries."_ @GraphTrace2025
+]]
+
+#white_box[#box(width: 12.9cm)[
+  Benchmark
+  - Knowledge Graph aus EcoRAG Datensatz
+  - Vergleich mit RAG- und GraphRAG-Ansätzen
+]]
+
+#white_box[#box(width: 12.9cm)[
+  Modulare Architektur
+]]
+
+#place(top + right, dy: -7mm, dx: 5mm, 
+  figure(
+    image("media_martin/graphtrace_pipeline.png", height: 12cm),
+    caption: [Architektur der GraphTrace Pipeline, aus @GraphTrace2025]
+  ))
+
+== GraphTrace -- Entity Extraction
+#grid(columns: (7cm, 1fr))[
+  #white_box[
+    Identifikation wichtiger Entitäten als Ausgangsknoten im Knowledge Graphen
+  ]
+  #white_box[
+    gpt-4o-mini
+  ]
 ][
-  #image("media_martin/graphtrace_pipeline.png", height: 10cm)
+  #figure(
+    image("media_martin/entity_extraction.png", height: 10cm),
+    caption: [Entity Extraction Komponente, aus @GraphTrace2025]
+  )
+]
+
+== GraphTrace -- Path Finding
+#grid(columns: (7cm, 1fr))[
+  #white_box[
+    Suche nach Pfaden im Knowledge Graphen entlang der Beziehungen zwischen Entitäten
+  ]
+  #white_box[
+    #raw("allShortestPaths()")
+  ]
+][
+  #figure(
+    image("media_martin/path_finding.png", height: 10cm),
+    caption: [Path Finding Komponente, aus @GraphTrace2025]
+  )
+]
+
+== GraphTrace -- Query Decomposition
+#grid(columns: (7cm, 1fr))[
+  #white_box[
+    Zerlegung der Anfrage in kleinere Teilanfragen
+  ]
+  #white_box[
+    Reduktion der Komplexität
+  ]
+  #white_box[
+    Präzisierung der Anfrage
+  ]
+  #white_box[
+    all-MiniLM-L6-v2
+  ]
+][
+  #figure(
+    image("media_martin/query_decomposition.png", height: 10cm),
+    caption: [Query Decomposition Komponente, aus @GraphTrace2025]
+  )
+]
+
+== GraphTrace -- Path Ranking
+#grid(columns: (7cm, 1fr))[
+  #white_box[
+    Zuordnung von Pfaden auf Teilanfragen basierend auf semantischer Relevanz
+  ]
+  #white_box[
+    Score und Ranking für (subquery,path) -Paare
+  ]
+  #white_box[
+    ms-marco-MiniLM-L-6-v2 CrossEncoder
+  ]
+][
+  #figure(
+    image("media_martin/path_ranking.png", height: 8cm),
+    caption: [Path Ranking Komponente, aus @GraphTrace2025]
+  )
+]
+
+== GraphTrace -- Aggregation & Answer Generation
+#grid(columns: (11.5cm, 1fr))[
+  #white_box[
+    Auswahl der drei relevantesten Pfade für jede Teilanfrage und Zusammenfassung als Kontext
+  ]
+  #white_box[
+    Generierung der finalen Antwort durch ein weiteres LLM
+  ]
+]
+#place(right + horizon, dy: 7mm, dx: -5mm)[
+  #figure(
+    image("media_martin/full_example.png", height: 11cm),
+    caption: [Komplettbeispiel, aus @GraphTrace2025]
+  )
 ]
 
 
