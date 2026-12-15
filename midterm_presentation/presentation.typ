@@ -254,15 +254,15 @@
 == Ausblick: Erklärbarkeit in GraphTrace
 
 *Nächste Schritte*
-+ *Trichteranalyse* mit den Referenzpfaden der QA-Daten #h(1fr) _bis 08.01._
++ *Trichteranalyse:* Mit den Referenzpfaden der QA-Daten #h(1fr) _bis 08.01._
 
-+ *Prompt-Varianten:* nummerierte Pfade, Pfad-Zitate
++ *Prompt-Varianten:* Nummerierte Pfade, Pfad-Zitate
 
-+ *Jede Aussage prüfen:* gestützt? zitiert? kausal (Leave-one-out)? #h(1fr) _bis 22.01._
++ *Jede Aussage prüfen:* Fgestützt? Zzitiert? Kausal (Leave-one-out)? #h(1fr) _bis 22.01._
 
-+ GUI-Tab *„Erklärung“*: genutzte vs. ungenutzte Pfade
++ GUI-Tab *„Erklärung“:*Genutzte vs. ungenutzte Pfade
 
-+ *Auswertung* auf ca. 40 Fragen inkl. Fragen ohne Antwort im KG #h(1fr) _bis 03.02._
++ *Auswertung:* Auf ca. 40 Fragen inkl. Fragen ohne Antwort im KG #h(1fr) _bis 03.02._
 
 
 == Ausblick: Erklärbarkeit in GraphTrace
