@@ -13,11 +13,32 @@
 )
 #let _arrow = text(size: 13pt, fill: luma(120))[→]
 
+#let white_box(body) = tubaf._create-box(
+  [], body,
+  color.white,
+  color.black,
+  tubaf.colors.Uniblau,
+)
+
+#let blue_box(body) = tubaf._create-box(
+  [], body,
+  colors.Uniblau.lighten(80%),
+  colors.Dunkelblau,
+  colors.Uniblau,
+)
+
 #let red_box(body) = tubaf._create-box(
   [], body,
   rgb("#f8d7da").lighten(20%),
   rgb("#721c24"),
   rgb("#dc3545")
+)
+
+#let green_box(body) = tubaf._create-box(
+  [], body,
+  rgb("#d4edda").lighten(20%),
+  rgb("#155724"),
+  rgb("#28a745"),
 )
 
 
@@ -48,29 +69,80 @@
 
 = Einleitung
 
-== Large Language Modelle
-- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten in natürlicher Sprache mit starkem kontextuellem Verständnis.
+== Large Language Modelle   // 1
+#white_box[
+- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten  in natürlicher Sprache mit starkem kontextuellem Verständnis @LLMSurvey2026.
 - Das Wissen des Sprachmodells selbst stammt aus den Trainingsdaten und ist innerhalb der vielen Parameter des Modells gespeichert.
-- daraus ergeben sich folgende Schwächen @LLMStruggles2023:
-  - Wissen ist statisch
-  - Wissen spiegelt Lücken in den Trainingsdaten ()
-  - Wissen ist nicht tiefgründig genug
-  - -> Halluzinationen, knowledge cutoff date
-- -> denkbar besser Ansatz: Fähigkeiten der Textverarbeitung mit dynamischen Quellen kombinieren
+]
+
+== Large Language Modelle   // 2
+#white_box[
+- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten  in natürlicher Sprache mit starkem kontextuellem Verständnis @LLMSurvey2026.
+- Das Wissen des Sprachmodells selbst stammt aus den Trainingsdaten und ist innerhalb der vielen Parameter des Modells gespeichert.
+]
+#grid(columns: (2fr, 1.5fr))[
+  #red_box[
+    Daraus ergeben sich folgende Schwächen @LLMStruggles2023:
+
+    - Wissen ist statisch
+    - Wissen spiegelt Lücken in den Trainingsdaten
+    - Wissen ist nicht tiefgründig genug
+    #sym.arrow _knowledge cutoff date_, Halluzinationen, ...
+  ]
+]
+
+== Large Language Modelle   // 3
+#white_box[
+- Large Language Modelle (LLMs) sind sehr gut in der Verarbeitung und Ausgabe von Texten  in natürlicher Sprache mit starkem kontextuellem Verständnis @LLMSurvey2026.
+- Das Wissen des Sprachmodells selbst stammt aus den Trainingsdaten und ist innerhalb der vielen Parameter des Modells gespeichert.
+]
+#grid(columns: (2fr, 1.5fr))[
+  #red_box[
+    Daraus ergeben sich folgende Schwächen @LLMStruggles2023:
+
+    - Wissen ist statisch
+    - Wissen spiegelt Lücken in den Trainingsdaten
+    - Wissen ist nicht tiefgründig genug
+    #sym.arrow _knowledge cutoff date_, Halluzinationen, ...
+  ]
+][
+  #green_box[
+    denkbare Verbesserung: 
+    
+    Fähigkeiten der Textverarbeitung mit dynamischen Quellen kombinieren #h(1fr)
+  ]
+]
 
 
-== RAG & Knowledge Graphen
-*Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021.
-- Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
-- Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
-- Multi-hop-Anfragen benötigen
+== RAG & Knowledge Graphen    // 1
+#white_box[
+  #v(-2mm)
+  *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021. 
 
-*Knowledge Graphen:* Wissensbasis welche neben indizierbaren Entitäten auch Zusammenhänge zwischen den Entitäten abbildet.
-- Vorbereitung der Daten:
+  - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
+  - Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
+  - Multi-hop-Anfragen benötigen
+]
+
+
+== RAG & Knowledge Graphen    // 2
+#white_box[
+  #v(-2mm)
+  *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021. 
+
+  - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
+  - Bei Anfrage: Suche nach geeigneten Quellen -> Anfügen an Prompt -> LLM generiert Antwort
+  - Multi-hop-Anfragen benötigen
+]
+
+#white_box[
+  #v(-2mm)
+  *Knowledge Graphen:* Wissensbasis welche neben indizierbaren Entitäten auch Zusammenhänge zwischen den Entitäten abbildet.
+
   - entity extraction, relation extraction, entity alignment
   - end-to-end extraction
-- GraphRAG @GraphRAG2025, Think-On-Graph @ThinkOnGraph2024, GRAG @GRAG2025, LazyGraphRAG, LEGO-GraphRAG...
-
+  - GraphRAG @GraphRAG2025, Think-On-Graph @ThinkOnGraph2024, GRAG @GRAG2025, LazyGraphRAG, LEGO-GraphRAG...
+]
 
 == GraphTrace
 #grid(
