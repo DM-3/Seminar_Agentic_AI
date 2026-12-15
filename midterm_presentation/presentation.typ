@@ -180,6 +180,45 @@
 ]
 
 #pagebreak()
+
+== Wie lässt sich die Leistungsfähigkeit von GraphTrace vor und nach den im Projekt vorgenommenen Weiterentwicklungen systematisch validieren?
+
+#v(1em)
+#set par(leading: 0.8em)
+
+- *Antwortkorrektheit:* Überprüfung der sachlichen Richtigkeit und Vollständigkeit anhand von Referenzantworten.
+- *Belegtreue:* Überprüfung der Zuordnung von Aussagen zu konkreten Quellen und Textstellen.
+- *Retrieval-Qualität:* Bewertung der Identifikation relevanter Informationen und Zusammenhänge.
+- *Laufzeit:* Messung der Verarbeitungsdauer einer Anfrage.
+- Entwicklung einer reproduzierbaren Evaluationsmethodik anhand technischer Dokumentationen.
+- Vergleich der ursprünglichen und weiterentwickelten Version von GraphTrace unter identischen Testbedingungen.
+
+== Wie könnte der Fragenkatalog aufgebaut sein?
+#v(0.6em)
+
+#table(
+  columns: (1.2fr, 2.5fr),
+  inset: (x: 10pt, y: 8pt),
+  align: left + horizon,
+  stroke: (x: none, y: 0.5pt + luma(220)),
+  fill: (x, y) => if y == 0 { rgb("#f0f4f8") } else if calc.odd(y) { luma(250) } else { white },
+  
+  table.header(
+    text(weight: "bold", fill: rgb("#1e293b"))[Bestandteil],
+    text(weight: "bold", fill: rgb("#1e293b"))[Beschreibung],
+  ),
+  
+  [*Frage-ID*], [Eindeutige Identifikation der Testfrage],
+  [*Frage*], [Technische Fragestellung],
+  [*Referenzantworten*], [Eine oder mehrere zulässige Antworten],
+  [*Kernaussagen*], [Erwartete sachliche Inhalte der Antwort],
+  [*Referenzquellen*], [Dokumente, Kapitel, Seiten und konkrete Textstellen],
+  [*Fragetyp*], [Single-Hop, Multi-Hop, Vergleich etc.],
+  [*Schwierigkeit*], [Einfach, mittel oder komplex],
+  [*Beantwortbarkeit*], [Anhand der Dokumentation beantwortbar oder nicht],
+)
+
+
 == Wie lässt sich nachvollziehen welche Graph-Pfade verwendet wurden?
 #red_box[
   GraphTrace übergibt die ausgewählten Pfade als unnummerierte Python-Liste an
@@ -212,15 +251,6 @@
   ],
 )
 
-
-== Wie unterscheiden sich GraphTrace und ein konventionelles, textbasiertes RAG System bei technischen Fragen zu denselben Dokumentationen hinsichtlich Antwortkorrektheit, Belegtreue und Laufzeit?
-#v(1em)
-#set par(leading: 0.8em)
-- *Antwortkorrektheit:* Ist die gegebene Antwort sachlich richtig und vollständig?
-- *Belegtreue:* Belegen die angegebenen Quellen die jeweilige Aussage und lassen sie sich in der Dokumentation überprüfen?
-- *Laufzeit:* Wie lange dauert eine Anfrage vom Eingang der Frage bis zur fertigen Antwort?
-- Für einen fairen Vergleich bleiben Dokumente, Fragen und Sprachmodell gleich.
-- Die Auswertung benötigt Referenzantworten und überprüfbare Fundstellen. Die Verknüpfung von Graphknoten mit Quellen und Textstellen ist dafür eine wichtige Voraussetzung.
 
 
 
