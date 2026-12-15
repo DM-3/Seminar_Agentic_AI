@@ -520,10 +520,12 @@
 
 = Ausblick
 
-== Ausblick: Erklärbarkeit in GraphTrace
-
-*Nächste Schritte*
+== Nächste Schritte
 + *Trichteranalyse* mit den Referenzpfaden der QA-Daten #h(1fr) _bis 08.01._
+
++ *Prompt-Engineering KG:* erfolgreiche Extraktion des eigenen Knowledge Graphen #h(1fr) _bis 08.01._
+
++ *Quellen in GUI:* Anschauliche Darstellung referenzierter Quellen #h(1fr) _bis 15.01._
 
 + *Prompt-Varianten:* nummerierte Pfade, Pfad-Zitate
 
@@ -535,7 +537,7 @@
 
 + *Docker-Image* beim Release bauen und in der GitHub Container Registry (GHCR) veröffentlichen.
 
-+ *Reproduzierbaren Testsatz* mit Referenzantworten und Quellenbelegen erstellen und GraphTrace mit ausgewählten RAG-Baselines vergleichen #h(1fr) _bis 03.02._
++ *Reproduzierbaren Testsatz* mit Referenzantworten und Quellenbelegen erstellen und modifiziertes GraphTrace Baselines vergleichen #h(1fr) _bis 03.02._
 
 //== Ausblick: Erklärbarkeit in GraphTrace
 //#table(
