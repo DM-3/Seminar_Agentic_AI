@@ -254,30 +254,33 @@
 == Ausblick: Erklärbarkeit in GraphTrace
 
 *Nächste Schritte*
-+ *Trichteranalyse:* Mit den Referenzpfaden der QA-Daten #h(1fr) _bis 08.01._
++ *Trichteranalyse* mit den Referenzpfaden der QA-Daten #h(1fr) _bis 08.01._
 
-+ *Prompt-Varianten:* Nummerierte Pfade, Pfad-Zitate
++ *Prompt-Varianten:* nummerierte Pfade, Pfad-Zitate
 
-+ *Jede Aussage prüfen:* Fgestützt? Zzitiert? Kausal (Leave-one-out)? #h(1fr) _bis 22.01._
++ *Jede Aussage prüfen:* gestützt? zitiert? kausal (Leave-one-out)? #h(1fr) _bis 22.01._
 
-+ GUI-Tab *„Erklärung“:*Genutzte vs. ungenutzte Pfade
++ GUI-Tab *„Erklärung“*: genutzte vs. ungenutzte Pfade
 
-+ *Auswertung:* Auf ca. 40 Fragen inkl. Fragen ohne Antwort im KG #h(1fr) _bis 03.02._
+//+ *Auswertung* auf ca. 40 Fragen inkl. Fragen ohne Antwort im KG #h(1fr) _bis 03.02._
 
++ *Docker-Image* beim Release bauen und in der GitHub Container Registry (GHCR) veröffentlichen.
 
-== Ausblick: Erklärbarkeit in GraphTrace
-#table(
-  columns: (1fr, 1fr),
-  inset: 7mm,
-  stroke: 0.5pt + luma(190),
-  fill: (_, y) => if y == 0 { tubaf.colors.Uniblau.lighten(85%) },
-  align: horizon,
-  table.header[*Problem*][*Lösungsidee*],
-  [LLM als Bewerter ist selbst unsicher], [Stichprobe von Hand prüfen],
-  [Antworten schwanken trotz Temperatur 0], [Rauschgrenze durch Wiederholungen],
-  [Referenzpfad ist nicht der einzig richtige], [Trichter vorsichtig interpretieren],
-  [Zitieren kann die Antwort verändern], [Varianten mit/ohne Zitat vergleichen],
-)
++ *Reproduzierbaren Testsatz* mit Referenzantworten und Quellenbelegen erstellen und GraphTrace mit ausgewählten RAG-Baselines vergleichen #h(1fr) _bis 03.02._
+
+//== Ausblick: Erklärbarkeit in GraphTrace
+//#table(
+//  columns: (1fr, 1fr),
+//  inset: 7mm,
+//  stroke: 0.5pt + luma(190),
+//  fill: (_, y) => if y == 0 { tubaf.colors.Uniblau.lighten(85%) },
+//  align: horizon,
+//  table.header[*Problem*][*Lösungsidee*],
+//  [LLM als Bewerter ist selbst unsicher], [Stichprobe von Hand prüfen],
+//  [Antworten schwanken trotz Temperatur 0], [Rauschgrenze durch Wiederholungen],
+//  [Referenzpfad ist nicht der einzig richtige], [Trichter vorsichtig interpretieren],
+//  [Zitieren kann die Antwort verändern], [Varianten mit/ohne Zitat vergleichen],
+//)
 
 
 
