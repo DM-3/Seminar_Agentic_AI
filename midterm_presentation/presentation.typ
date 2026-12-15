@@ -286,6 +286,21 @@
 
 = Forschungsfragen
 == Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
+#red_box[
+  Der Knowledge Graph in Form einer CSV-Datei enthält aktuell nur die Tupel (Entität 1, Relation, Entität 2) selbst. Damit ist nicht ersichtlich, woher die Informationen extrahiert wurden. #h(1fr)
+]
+#image("media_martin/kg_no-sources.png")
+
+== Wie können Knoten und Beziehungen mit Quelldokumenten und Fundstellen verknüpft werden?
+#green_box[
+  Idealerweise sollte ein Verweis auf die Quelle von Informationen auch im KG gespeichert werden. #h(1fr)
+]
+#image("media_martin/kg_sources.png")
+#white_box[
+  - Wie werden Knowledge Graphen erstellt und wie kann der Vorgang modifiziert werden?
+  - Wie genau können Quellenverweise sinnvollerweise aufgelöst werden?
+]
+
 
 #pagebreak()
 == Wie wirken sich Veränderungen an der modularen Pipeline aus?
@@ -379,7 +394,7 @@
 = Stand des Projektes
 
 == Stand: Docker
-#block(width: 15cm)[
+#block(width: 15.2cm)[
   - *Ziel:* GUI unter Windows und Linux starten, ohne Python oder Pakete lokal zu installieren.
 
   - *Image:* Enthält Python, Abhängigkeiten, GUI, Knowledge Graph und den Standard-Cross-Encoder. Das Modell im Image verkürzt den ersten Start, vergrößert aber den Download.
