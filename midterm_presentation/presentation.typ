@@ -25,7 +25,7 @@
   title: "Knowledge Graphen & GraphTrace",
   subtitle: [Projektseminar Informatik/Robotik\ Agentic AI WS 2026/27],
   author: "B. Muchow, F. Görg, B. Weckend, M. Werner",
-  bottom-text: [#tubaf.longdate(datetime(day: 16, month: 12, year: 2026), lang: "de")\ 
+  bottom-text: [#tubaf.longdate(datetime(day: 16, month: 12, year: 2026), lang: "de")\
                 Wintersemester],
   lang: "de"
 )
@@ -158,9 +158,9 @@
 == Stand: Docker
 #block(width: 15cm)[
   - *Ziel:* GUI unter Windows und Linux starten, ohne Python oder Pakete lokal zu installieren.
-  
+
   - *Image:* Enthält Python, Abhängigkeiten, GUI, Knowledge Graph und den Standard-Cross-Encoder. Das Modell im Image verkürzt den ersten Start, vergrößert aber den Download.
-  
+
   - *Sicherheit:* Der API-Key wird nicht ins Image eingebaut, sondern beim Start über eine lokale `.env`-Datei übergeben.
 
   - *Stand:* Dockerfile und Compose-Datei sind vorbereitet. Plattformtests und Veröffentlichung als GHCR-Image stehen noch an.
@@ -201,10 +201,9 @@
   column-gutter: 1cm
 )[
   *Approach 1: Strata*
-  #image("media_felix/StrataAutodiscovery.png", height: 10cm)
+  #image("media_felix/Strata.png", width: 12cm)
 ][
-    #image("media_felix/Strata.png", width: 12cm)
-
+  #image("media_felix/StrataAutodiscovery.png", width: 12cm)
 ]
 #pagebreak()
 #image("media_felix/StrataRuntime.png",width: 25cm)
