@@ -114,8 +114,8 @@
   ]
 ][
   #green_box[
-    denkbare Verbesserung: 
-    
+    denkbare Verbesserung:
+
     Fähigkeiten der Textverarbeitung mit dynamischen Quellen kombinieren #h(1fr)
   ]
 ]
@@ -123,7 +123,7 @@
 
 == RAG & Knowledge Graphen    // 1
 #white_box[
-  *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021. 
+  *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021.
 
   - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
   - Bei Anfrage: Suche nach geeigneten Quellen #sym.arrow Anfügen an Prompt #sym.arrow LLM generiert Antwort
@@ -133,7 +133,7 @@
 
 == RAG & Knowledge Graphen    // 2
 #white_box[
-  *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021. 
+  *Retrieval Augmented Generation:* Beim Generieren von Ausgaben werden Elemente aus externen Datenquellen dem Kontext beigefügt @RAG2021.
 
   - Vorbereitung der Daten: Indizierung von Chunks / Vektordatenbanken
   - Bei Anfrage: Suche nach geeigneten Quellen #sym.arrow Anfügen an Prompt #sym.arrow LLM generiert Antwort
@@ -185,7 +185,7 @@
   Modulare Architektur
 ]]
 
-#place(top + right, dy: -7mm, dx: 5mm, 
+#place(top + right, dy: -7mm, dx: 5mm,
   figure(
     image("media_martin/graphtrace_pipeline.png", height: 12cm),
     caption: [Architektur der GraphTrace Pipeline, aus @GraphTrace2025]
@@ -333,12 +333,12 @@
   align: left + horizon,
   stroke: (x: none, y: 0.5pt + luma(220)),
   fill: (x, y) => if y == 0 { rgb("#f0f4f8") } else if calc.odd(y) { luma(250) } else { white },
-  
+
   table.header(
     text(weight: "bold", fill: rgb("#1e293b"))[Bestandteil],
     text(weight: "bold", fill: rgb("#1e293b"))[Beschreibung],
   ),
-  
+
   [*Frage-ID*], [Eindeutige Identifikation der Testfrage],
   [*Frage*], [Technische Fragestellung],
   [*Referenzantworten*], [Eine oder mehrere zulässige Antworten],
@@ -431,7 +431,7 @@
 
   *Gpt 4o in Graphtrace*
   #image("media_felix/kg-llm-ir1.png", height: 6cm)
-  #image("media_felix/kg-llm-ir2.png", height: 3cm)
+  #image("media_felix/kg-llm-ir2.png", height: 2.5cm)
 
 #pagebreak()
 #grid(
@@ -446,7 +446,7 @@
 #pagebreak()
 #image("media_felix/StrataRuntime.png",width: 25cm)
 #pagebreak()
-  *Approach 2: Accedemic Cloud*
+  *Approach 2: Academic Cloud*
     #image("media_felix/SaiaAPI.png", height: 10cm)
 
 #pagebreak()
@@ -501,8 +501,8 @@
 #align(center)[#math.arrow.b]
 #box(stroke: 1pt, inset: 5mm, width: 100%)[
   ```csv
-  External clock source,   requires,               programming CKSEL fuses to '0000'  
-  ATmega328P,              uses,                   XTAL1 for external clock source  
+  External clock source,   requires,               programming CKSEL fuses to '0000'
+  ATmega328P,              uses,                   XTAL1 for external clock source
   XTAL1,                   should be driven for,   external clock source
   ```
 ]
